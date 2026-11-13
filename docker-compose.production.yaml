@@ -1,10 +1,10 @@
-# Production deployment for viralz.online.
+# Production deployment for viralz.tech.
 # Builds the app image from local source (var/docker Dockerfile.dev, "dist" target)
 # instead of pulling the upstream ghcr.io/gitroomhq/postiz-app image, so the
 # rebranded Viralz code actually ships.
 #
 # The app container binds to 127.0.0.1 only - Caddy (see deploy/Caddyfile) is the
-# public-facing reverse proxy that terminates TLS for viralz.online.
+# public-facing reverse proxy that terminates TLS for viralz.tech.
 services:
   viralz:
     build:
@@ -139,7 +139,7 @@ services:
     restart: always
     environment:
       - TEMPORAL_ADDRESS=temporal:7233
-      - TEMPORAL_CORS_ORIGINS=https://viralz.online
+      - TEMPORAL_CORS_ORIGINS=https://viralz.tech
     networks:
       - temporal-network
     ports:

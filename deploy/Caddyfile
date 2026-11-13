@@ -1,4 +1,4 @@
-viralz.online, www.viralz.online {
+viralz.tech, www.viralz.tech {
 	encode gzip
 	reverse_proxy 127.0.0.1:4007
 }

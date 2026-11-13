@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time bootstrap for a fresh Ubuntu 24.04 server that will host viralz.online.
+# One-time bootstrap for a fresh Ubuntu 24.04 server that will host viralz.tech.
 # Run as root: bash server-setup.sh
 set -euo pipefail
 
