@@ -278,6 +278,36 @@ export const PlatformAnalytics = () => {
       <div className="bg-newBgColorInner flex-1 flex-col flex p-[20px] gap-[12px] min-w-0 mobile:p-[12px]">
         {!!options.length && (
           <div className="flex-1 flex flex-col gap-[14px]">
+            {!!currentIntegration && (
+              <div className="flex items-center gap-[12px]">
+                <div className="relative">
+                  <ImageWithFallback
+                    fallbackSrc={`/icons/platforms/${currentIntegration.identifier}.png`}
+                    src={currentIntegration.picture}
+                    className="rounded-[8px]"
+                    alt={currentIntegration.name}
+                    width={40}
+                    height={40}
+                  />
+                  <SafeImage
+                    src={`/icons/platforms/${currentIntegration.identifier}.png`}
+                    className="rounded-[8px] absolute z-10 bottom-[-4px] -end-[4px] border border-fifth"
+                    alt={currentIntegration.identifier}
+                    width={18}
+                    height={18}
+                  />
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <div className="text-[18px] font-semibold text-newTableText truncate">
+                    {currentIntegration.name}
+                  </div>
+                  <div className="text-[13px] text-textItemBlur">
+                    {capitalize(currentIntegration.identifier.split('-')[0])}{' '}
+                    {t('insights', 'Insights')}
+                  </div>
+                </div>
+              </div>
+            )}
             <div className="max-w-[200px]">
               <Select
                 label=""
