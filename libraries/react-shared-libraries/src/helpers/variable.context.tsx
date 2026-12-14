@@ -26,6 +26,7 @@ interface VariableContextInterface {
   isSecured: boolean;
   disableImageCompression: boolean;
   disableXAnalytics: boolean;
+  disabledAnalytics: string[];
   language: string;
   dub: boolean;
   transloadit: string[];
@@ -60,6 +61,7 @@ const VariableContext = createContext({
   appleClientId: '',
   disableImageCompression: false,
   disableXAnalytics: false,
+  disabledAnalytics: [],
   language: '',
   dub: false,
   transloadit: [],

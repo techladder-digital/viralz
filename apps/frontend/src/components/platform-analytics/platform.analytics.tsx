@@ -34,7 +34,7 @@ export const PlatformAnalytics = () => {
   const fetch = useFetch();
   const t = useT();
   const router = useRouter();
-  const { disableXAnalytics } = useVariables();
+  const { disableXAnalytics, disabledAnalytics } = useVariables();
 
   const [current, setCurrent] = useState(0);
   const [key, setKey] = useState(7);
@@ -46,6 +46,9 @@ export const PlatformAnalytics = () => {
       await (await fetch('/integrations/list')).json()
     ).integrations.filter((f: any) => {
       if (f.identifier === 'x' && disableXAnalytics) {
+        return false;
+      }
+      if (disabledAnalytics.includes(f.identifier)) {
         return false;
       }
       return true;
@@ -162,7 +165,10 @@ export const PlatformAnalytics = () => {
         </div>
         <div className="text-[20px]">
           {t('supported', 'Supported:')}
-          {allowedIntegrations.map((p) => capitalize(p)).join(', ')}
+          {allowedIntegrations
+            .filter((p) => !disabledAnalytics.includes(p))
+            .map((p) => capitalize(p))
+            .join(', ')}
         </div>
         <Button onClick={() => router.push('/launches')}>
           {t(

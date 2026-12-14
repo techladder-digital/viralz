@@ -468,7 +468,12 @@ export class InstagramProvider
     const permissions = data
       .filter((d: any) => d.status === 'granted')
       .map((p: any) => p.permission);
-    this.checkScopes(this.scopes, permissions);
+    // instagram_manage_insights is requested but not required: only analytics
+    // needs it, so an account can still be connected when it is not granted.
+    this.checkScopes(
+      this.scopes.filter((scope) => scope !== 'instagram_manage_insights'),
+      permissions
+    );
 
     const { id, name, picture } = await (
       await fetch(

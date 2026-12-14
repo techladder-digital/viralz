@@ -1019,7 +1019,7 @@ const CalendarItem: FC<{
     showTime,
     missingRelease,
   } = props;
-  const { disableXAnalytics } = useVariables();
+  const { disableXAnalytics, disabledAnalytics } = useVariables();
   const user = useUser();
   const showCreationMethodBadge =
     user?.impersonate &&
@@ -1117,7 +1117,9 @@ const CalendarItem: FC<{
         >
           <Preview />
         </div>{' '}
-        {((post.integration.providerIdentifier === 'x' && disableXAnalytics) || !post.releaseId) ? (
+        {((post.integration.providerIdentifier === 'x' && disableXAnalytics) ||
+          disabledAnalytics.includes(post.integration.providerIdentifier) ||
+          !post.releaseId) ? (
           <></>
         ) : post.releaseId === 'missing' && missingRelease ? (
           <div

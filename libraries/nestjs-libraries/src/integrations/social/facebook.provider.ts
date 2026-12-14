@@ -309,7 +309,12 @@ export class FacebookProvider extends SocialAbstract implements SocialProvider {
     const permissions = data
       .filter((d: any) => d.status === 'granted')
       .map((p: any) => p.permission);
-    this.checkScopes(this.scopes, permissions);
+    // read_insights is requested but not required: only analytics needs it,
+    // so a Page can still be connected when insights access is not granted.
+    this.checkScopes(
+      this.scopes.filter((scope) => scope !== 'read_insights'),
+      permissions
+    );
 
     const { id, name, picture } = await (
       await fetch(
